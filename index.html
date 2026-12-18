@@ -3,11 +3,18 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>My Advent of AI Slop entry</title>
-    <meta name="description" content="Made for Advent of AI Slop, December 2026." />
+    <link rel="icon" href="./shield.svg" />
+    <title>Snowguard · Tower Defense</title>
+    <meta
+      name="description"
+      content="Defend a snowy village for 60 seconds. Build toy towers, freeze monsters and keep the gate standing."
+    />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="My Advent of AI Slop entry" />
-    <meta property="og:description" content="Made for Advent of AI Slop, December 2026." />
+    <meta property="og:title" content="Snowguard · Tower Defense" />
+    <meta
+      property="og:description"
+      content="Defend a snowy village for 60 seconds. Build toy towers, freeze monsters and keep the gate standing."
+    />
     <meta property="og:url" content="%VITE_SITE_URL%/" />
     <meta property="og:image" content="%VITE_SITE_URL%/preview.png" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -15,8 +22,61 @@
     <script type="module" src="./src/main.ts"></script>
   </head>
   <body>
-    <!-- day: the day of December this was made for, 1 to 24. name: the title of that day. -->
-    <advent-badge day="1" name="Living fishtank"></advent-badge>
-    <main id="app"></main>
+    <advent-badge day="18" name="Tower defense"></advent-badge>
+    <main id="app">
+      <canvas id="board" aria-label="Snowy trail from the monster cave to the village gate"></canvas>
+      <div id="spots"></div>
+      <header>
+        <h1><img src="./shield.svg" alt="" />Snowguard</h1>
+        <div id="clock">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="13" r="9" />
+            <path d="M12 8v5l3 2M9 1h6M12 1v3M20 5l1 1" /></svg
+          ><span id="time">01:00</span>
+          <div><i id="bar"></i></div>
+        </div>
+        <div class="stat" title="Village health">
+          <svg viewBox="0 0 32 32">
+            <path fill="#f34760" stroke="#912443" d="M16 29C-13 11 8 -4 16 7C24 -4 45 11 16 29Z" />
+            <path d="M6 12Q6 7 11 7" stroke="#ffadb4" /></svg
+          ><span id="hp">10</span>
+        </div>
+        <div class="stat" title="Coins"><i class="coin"></i><span id="gold">120</span></div>
+        <nav>
+          <button id="help" title="How to play" aria-label="How to play">?</button>
+          <button id="sound" title="Toggle sound" aria-label="Sound" aria-pressed="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 9h4l5-4v14l-5-4H3Z" fill="currentColor" />
+              <path id="waves" d="M16 8q4 4 0 8M19 5q7 7 0 14" />
+              <path id="mute" d="m16 9 6 6m0-6-6 6" />
+            </svg>
+          </button>
+          <button id="pause" title="Pause (P)" aria-label="Pause">
+            <svg viewBox="0 0 24 24"><path d="M8 6v12m8-12v12" stroke-width="5" /></svg>
+          </button>
+        </nav>
+      </header>
+      <footer>
+        <div id="tip" role="status"></div>
+        <div id="deck">
+          <div id="cards"></div>
+          <button id="start" class="primary">
+            <svg viewBox="0 0 24 24"><path d="M6 4v16l13-8Z" fill="currentColor" /></svg>Start wave
+          </button>
+          <div id="wave" hidden>Wave <span id="waveNumber">1 / 3</span></div>
+        </div>
+        <div id="edit" hidden>
+          <div id="level"></div>
+          <button id="upgrade"></button><button id="sell"></button
+          ><button id="closeEdit" aria-label="Close">×</button>
+        </div>
+      </footer>
+      <dialog>
+        <img src="./shield.svg" alt="" />
+        <h2></h2>
+        <section></section>
+        <div id="actions"></div>
+      </dialog>
+    </main>
   </body>
 </html>

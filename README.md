@@ -1,32 +1,23 @@
-# My Advent of AI Slop entry
+# Snowguard
 
-A template for [Advent of AI Slop](https://advent-of-slop.quesma.com): one small web page a day, 1 to 24 December
-2026, built with any AI tool and published on your own GitHub Pages. One copy of this template per day.
+[Play Snowguard](https://gkapusta.github.io/advent-of-slop-18-tower-defense/) · Day 18 of [Advent of AI Slop](https://advent-of-slop.quesma.com), Tower defense.
 
-1. **Use this template** (the green button above) to make your own copy. Owner: you. Visibility: public. Name: the
-   one shown behind the day's door, such as `advent-of-slop-01-living-fishtank`.
-2. Switch on publishing, as below.
-3. Tell your coding agent what you want to build, and give it the instructions shown next to the day's idea.
+Keep the village gate standing for one minute. Monsters follow the snowy trail from the cave. Each arrival costs one heart, or three for a crowned monster. Survive with at least one of your ten hearts to win.
 
-## Publishing
+## How to play
 
-Every push to `main` publishes the page at `https://<you>.github.io/<repository>/`. GitHub needs it switched on
-once per repository:
+Choose a tower, then tap a **+** to build. Press **Start wave** immediately for an optional starter setup. Towers fire on their own. Bolt shoots quickly, Frost slows groups and Boom deals area damage. Try pairing Frost and Boom at a bend.
 
-- **Settings > Pages > Source: GitHub Actions**
-- or, with the GitHub CLI: `gh api -X POST "repos/{owner}/{repo}/pages" -f build_type=workflow`
+Spend coins earned from defeated monsters during the three waves. Tap a tower to see its range, upgrade it twice or sell it. Sales return the full cost before the start and 75% during play. Keys **1**, **2** and **3** select towers. **P** pauses play.
 
-If a "Publish" run failed before that, open it in the **Actions** tab and press **Re-run all jobs**.
+## How it was made
 
-## More
+GPT-6 in Codex built the game with TypeScript and Vite. Canvas 2D draws the snowy village, towers, characters and effects. A fixed 60 Hz simulation handles movement, targeting, damage and upgrades. Chrome tests covered desktop and emulated touch play. The session did not expose a reliable token count.
 
-Step by step, from no GitHub account at all: [how to start](https://advent-of-slop.quesma.com/start/).
+## Sources
 
-It is Vite and TypeScript with pnpm, and a workflow that publishes every push to `main`. What you build is yours
-to choose. Details for you and your agent: [AGENTS.md](AGENTS.md).
+The artwork and Web Audio effects are original and generated in code. The bundled fonts are [Lilita One](https://fontsource.org/fonts/lilita-one) and [Nunito](https://fontsource.org/fonts/nunito). The [Advent template](https://github.com/QuesmaOrg/advent-of-slop-template) provides the calendar badge and publishing workflow.
 
-```sh
-pnpm install
-pnpm dev      # http://localhost:5173/
-pnpm build
-```
+## Development
+
+Use Node 26 and pnpm. Run `pnpm install` and `pnpm dev` to play locally. Run `pnpm test` for the simulation checks and `pnpm build` for typechecking and the production build. Pushing to main publishes to GitHub Pages.
